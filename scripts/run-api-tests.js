@@ -42,17 +42,21 @@ const server = http.createServer((request, response) => {
     }
 
     if (request.method === "GET" && request.url === "/users/1") {
-      return send(response, 200, user);
+      const { password, ...profile } = user;
+      return send(response, 200, profile);
     }
 
     if (request.method === "GET" && request.url === "/users/9999") {
       return send(response, 200, null);
     }
 
-    if (request.method === "GET" && request.url === "/carts/user/1") {
+    if (request.method === "GET" && request.url === "/users/1/transactions") {
+      if (request.headers.authorization !== "Bearer portfolio-demo-token") {
+        return send(response, 401, { error: "Unauthorized" });
+      }
       return send(response, 200, [
-        { id: 1, userId: 1, date: "2026-09-24", products: [{ productId: 101, quantity: 1 }] },
-        { id: 2, userId: 1, date: "2026-09-24", products: [{ productId: 205, quantity: 2 }] }
+        { id: 1, userId: 1, date: "2026-09-24", type: "credit", amountMinor: 200000, currency: "ARS" },
+        { id: 2, userId: 1, date: "2026-09-24", type: "debit", amountMinor: 50000, currency: "ARS" }
       ]);
     }
 
@@ -67,8 +71,8 @@ server.listen(3000, "127.0.0.1", () => {
     ? { htmlextra: { export: "reports/newman-report.html" } }
     : undefined;
 
-  newman.run({ collection, environment, reporters, reporter }, error => {
+  newman.run({ collection, environment, reporters, reporter }, (error, summary) => {
     server.close();
-    process.exitCode = error ? 1 : 0;
+    process.exitCode = error || !summary || summary.run.failures.length > 0 ? 1 : 0;
   });
 });

@@ -9,8 +9,8 @@ Validate the principal API behaviours of a simulated fintech flow: authenticatio
 | Area | Coverage |
 | --- | --- |
 | Authentication | Valid login, invalid password and missing credentials |
-| Users | Successful retrieval, identifier and required-field validation |
-| Transactions | Successful retrieval, ownership and response structure |
+| Users | Successful retrieval, identifier and required-field validation, exclusion of password |
+| Transactions | Successful retrieval, ownership, ARS amounts in centavos, movement type and missing-token rejection |
 | Negative testing | Exact error status and message validation; non-existent resource behaviour |
 
 ## Test approach

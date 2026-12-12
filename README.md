@@ -11,9 +11,10 @@ API testing portfolio project that automates authentication, user and transactio
 | Authentication | Login with valid credentials | `201` and a non-empty token |
 | Authentication | Login with an invalid password | `401` and an error message |
 | Authentication | Login without credentials | `400` and an error message |
-| Users | Retrieve user `1` | `200`, correct ID and required fields |
+| Users | Retrieve user `1` | `200`, correct ID, required fields and no password |
 | Users | Retrieve a non-existent user | `200` and `null`, per mock API behaviour |
-| Transactions | Retrieve carts for user `1` | `200`, non-empty array and matching ownership |
+| Transactions | Retrieve `/users/1/transactions` with the login token | `200`, matching owner, credit/debit type and positive integer amounts in ARS centavos |
+| Transactions | Request movements without a token | `401` and an error message |
 
 Assertions validate exact status codes, payload structures and relevant field values. See the complete [test strategy](docs/test-strategy.md), including scope, exit criteria and known limitations.
 
@@ -34,6 +35,7 @@ Assertions validate exact status codes, payload structures and relevant field va
 ├── collections/fintech-api.postman_collection.json
 ├── docs/test-strategy.md
 ├── environments/fintech-api.postman_environment.json
+├── scripts/run-api-tests.js
 ├── reports/
 ├── package.json
 └── README.md
