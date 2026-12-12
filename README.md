@@ -6,7 +6,91 @@ Can a client read transaction history without a token? This suite checks access 
 
 [Execution report](docs/execution-report.md) · [Test strategy](docs/test-strategy.md) · [Collection](collections/fintech-api.postman_collection.json) · [Mock and runner](scripts/run-api-tests.js)
 
-[![18 assertions passed on 12 December 2026](docs/results.svg)](docs/execution-report.md)
+## Execution evidence
+
+[![Newman results for all seven requests](docs/run-details.svg)](https://github.com/JuanJAtencio/fintech-api-testing-postman/actions/runs/49007875919)
+
+[View the source run](https://github.com/JuanJAtencio/fintech-api-testing-postman/actions/runs/49007875919) · [Earlier execution report](docs/execution-report.md) · [Coverage chart](docs/results.svg)
+
+### Explore the 7 requests
+
+The two HTTP 401 responses and the HTTP 400 response are expected. Expand a request to see the checks recorded by Newman.
+
+<details>
+<summary>Login - Valid credentials · HTTP 201 · 3 checks</summary>
+
+`POST /auth/login`
+
+- Status code is 201
+- Response is JSON
+- Authentication token is returned
+
+</details>
+
+<details>
+<summary>Get user data · HTTP 200 · 4 checks</summary>
+
+`GET /users/1`
+
+- Status code is 200
+- Requested user is returned
+- User contains required fields
+- User response excludes password
+
+</details>
+
+<details>
+<summary>Get transactions by user · HTTP 200 · 4 checks</summary>
+
+`GET /users/1/transactions`
+
+- Status code is 200
+- Transactions array is not empty
+- Every transaction belongs to user 1
+- Every transaction has required fields
+
+</details>
+
+<details>
+<summary>Login - Invalid credentials · HTTP 401 · 2 checks</summary>
+
+`POST /auth/login`
+
+- Status code is 401
+- Error message describes invalid credentials
+
+</details>
+
+<details>
+<summary>Login - Missing credentials · HTTP 400 · 2 checks</summary>
+
+`POST /auth/login`
+
+- Status code is 400
+- Error message identifies missing credentials
+
+</details>
+
+<details>
+<summary>Get user - Non-existent ID · HTTP 200 · 2 checks</summary>
+
+`GET /users/9999`
+
+- Status code is 200 as defined by the mock API
+- Non-existent user returns null
+
+</details>
+
+<details>
+<summary>Transactions without token · HTTP 401 · 1 check</summary>
+
+`GET /users/1/transactions`
+
+- Missing token returns 401
+
+</details>
+
+For the full HTML dashboard, download `newman-html-report` from the [run artifacts](https://github.com/JuanJAtencio/fintech-api-testing-postman/actions/runs/49007875919#artifacts) while available, or run `npm run test:api:report` locally.
 
 ## Test coverage
 
@@ -54,6 +138,6 @@ Generate the HTML report with `npm run test:api:report` and open `reports/newman
 
 ## Continuous integration
 
-The [GitHub Actions workflow](.github/workflows/api-tests.yml) runs on pushes and pull requests to `main` or by manual dispatch. Each run attempts to upload the Newman HTML report for 14 days. The badge shows current status. The chart links to the [dated report](docs/execution-report.md) for [this run](https://github.com/JuanJAtencio/fintech-api-testing-postman/actions/runs/49006673547).
+The [GitHub Actions workflow](.github/workflows/api-tests.yml) runs on pushes and pull requests to `main` or by manual dispatch. Each run attempts to upload the Newman HTML report for 14 days. The badge shows current status. The [earlier report](docs/execution-report.md) documents [a previous run](https://github.com/JuanJAtencio/fintech-api-testing-postman/actions/runs/49006673547).
 
 [Juan José Atencio](https://github.com/JuanJAtencio) · QA Analyst, Banking & Fintech
