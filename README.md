@@ -1,8 +1,12 @@
-# Fintech API Testing with Postman and Newman
+# Fintech API testing with Postman and Newman
 
 [![API Tests](https://github.com/JuanJAtencio/fintech-api-testing-postman/actions/workflows/api-tests.yml/badge.svg)](https://github.com/JuanJAtencio/fintech-api-testing-postman/actions/workflows/api-tests.yml)
 
-API testing portfolio project that automates authentication, user and transaction scenarios against a deterministic local mock API. It demonstrates functional and negative testing, reusable environments, command-line execution, HTML reporting and continuous integration.
+Can a client read transaction history without a token? This suite checks access to a simulated banking API, verifies transaction ownership and confirms that the customer response excludes the password. It runs locally with synthetic data.
+
+[Execution report](docs/execution-report.md) · [Test strategy](docs/test-strategy.md) · [Collection](collections/fintech-api.postman_collection.json) · [Mock and runner](scripts/run-api-tests.js)
+
+[![18 assertions passed on 12 December 2026](docs/results.svg)](docs/execution-report.md)
 
 ## Test coverage
 
@@ -16,30 +20,22 @@ API testing portfolio project that automates authentication, user and transactio
 | Transactions | Retrieve `/users/1/transactions` with the login token | `200`, matching owner, credit/debit type and positive integer amounts in ARS centavos |
 | Transactions | Request movements without a token | `401` and an error message |
 
-Assertions validate exact status codes, payload structures and relevant field values. See the complete [test strategy](docs/test-strategy.md), including scope, exit criteria and known limitations.
+The mock stores amounts as integer centavos. For example, `50000` represents ARS 500.00. The token is a fixed demo value. The suite does not cover expiry, account roles or database persistence.
 
-## Technologies
+## How the suite works
 
-- Postman collections and environments
-- JavaScript assertions
-- Newman CLI
-- newman-reporter-htmlextra
-- Node.js and npm
-- GitHub Actions
-
-## Project structure
-
-```text
-.
-├── .github/workflows/api-tests.yml
-├── collections/fintech-api.postman_collection.json
-├── docs/test-strategy.md
-├── environments/fintech-api.postman_environment.json
-├── scripts/run-api-tests.js
-├── reports/
-├── package.json
-└── README.md
+```mermaid
+flowchart TD
+  A[Node.js runner] --> B[Local HTTP mock]
+  A --> C[Newman]
+  D[Postman collection and environment] --> C
+  C -->|HTTP requests| B
+  B -->|JSON or text| C
+  C --> E[Assertions and exit code]
+  C --> F[HTML report in CI]
 ```
+
+The runner starts a mock on `127.0.0.1:3000`, runs the collection and closes the server. Login saves the token for the transaction request. A Newman error or a failed check produces a nonzero exit code.
 
 ## Run locally
 
@@ -48,30 +44,16 @@ Requirements: Node.js 20 or newer and npm.
 ```bash
 git clone https://github.com/JuanJAtencio/fintech-api-testing-postman.git
 cd fintech-api-testing-postman
-npm install
+npm ci
 npm test
 ```
 
 No global Newman installation or external API is required. The test command starts the local mock, executes Newman and closes the server automatically.
 
-## Generate the HTML report
-
-```bash
-npm run test:api:report
-```
-
-Open `reports/newman-report.html` after execution. Generated reports are excluded from Git to keep the repository clean. In GitHub Actions, the report is available as a downloadable workflow artifact for 14 days.
+Generate the HTML report with `npm run test:api:report` and open `reports/newman-report.html`.
 
 ## Continuous integration
 
-The `API Tests` workflow runs automatically on:
+The [GitHub Actions workflow](.github/workflows/api-tests.yml) runs on pushes and pull requests to `main` or by manual dispatch. Each run attempts to upload the Newman HTML report for 14 days. The badge shows current status. The chart links to the [dated report](docs/execution-report.md) for [this run](https://github.com/JuanJAtencio/fintech-api-testing-postman/actions/runs/49006673547).
 
-- pushes to `main`;
-- pull requests targeting `main`;
-- manual execution from the Actions tab.
-
-The workflow installs locked dependencies, runs the complete Newman collection and uploads the HTML report even when an assertion fails.
-
-## Author
-
-**Juan José Atencio** — QA Analyst focused on API testing and test automation.
+[Juan José Atencio](https://github.com/JuanJAtencio) · QA Analyst, Banking & Fintech

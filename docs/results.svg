@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="216" viewBox="0 0 920 216">
+<title>18 assertions passed on 12 December 2026</title>
+<rect width="920" height="216" rx="14" fill="#0b1e32"/>
+<g font-family="Arial, sans-serif" fill="#f4f8ff">
+<text x="32" y="41" font-size="18" fill="#72e6cd" letter-spacing="2">NEWMAN  /  API</text>
+<text x="30" y="110" font-size="52" font-weight="bold">18/18</text>
+<text x="32" y="143" font-size="21">Assertions passed</text>
+<text x="32" y="183" font-size="17" fill="#b9cce1">12 Dec 2026</text>
+<g transform="translate(297 55)"><text font-size="20" y="6">Authentication</text><rect x="175" y="-10" width="330" height="17" rx="5" fill="#62dfc5"/><text x="554" y="6" text-anchor="end" font-size="20">7</text></g>
+<g transform="translate(297 109)"><text font-size="20" y="6">Customers</text><rect x="175" y="-10" width="282.85714285714283" height="17" rx="5" fill="#62dfc5"/><text x="554" y="6" text-anchor="end" font-size="20">6</text></g>
+<g transform="translate(297 163)"><text font-size="20" y="6">Transactions</text><rect x="175" y="-10" width="235.71428571428572" height="17" rx="5" fill="#62dfc5"/><text x="554" y="6" text-anchor="end" font-size="20">5</text></g>
+</g></svg>
